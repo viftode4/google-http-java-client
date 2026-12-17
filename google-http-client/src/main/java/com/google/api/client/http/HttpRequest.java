@@ -1026,13 +1026,9 @@ public final class HttpRequest {
           responseConstructed = true;
         } finally {
           if (!responseConstructed) {
-            try {
-              InputStream lowLevelContent = lowLevelHttpResponse.getContent();
-              if (lowLevelContent != null) {
-                lowLevelContent.close();
-              }
-            } finally {
-              lowLevelHttpResponse.disconnect();
+            InputStream lowLevelContent = lowLevelHttpResponse.getContent();
+            if (lowLevelContent != null) {
+              lowLevelContent.close();
             }
           }
         }
